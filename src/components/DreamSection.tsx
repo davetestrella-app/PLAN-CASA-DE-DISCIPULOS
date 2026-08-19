@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Layers, Maximize2, Sparkles, AlertCircle, Eye, Building } from 'lucide-react';
+import { Layers, Maximize2, AlertCircle, Eye, Building, ExternalLink, Video } from 'lucide-react';
 import { PROJECT_INFO } from '../data/projectData';
 
 interface DreamSectionProps {
@@ -7,8 +7,6 @@ interface DreamSectionProps {
 }
 
 export const DreamSection: React.FC<DreamSectionProps> = ({ onOpenMediaModal }) => {
-  const [activeTab, setActiveTab] = useState<'concepto' | 'distribucion'>('concepto');
-
   return (
     <section id="el-sueno" className="py-24 bg-[#FDFCFB] relative border-t border-[#E5E1D8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -26,47 +24,50 @@ export const DreamSection: React.FC<DreamSectionProps> = ({ onOpenMediaModal }) 
           </p>
         </div>
 
-        {/* Big Architectural Render Showcase Banner */}
+        {/* Big Architectural Video & Render Showcase Banner */}
         <div className="max-w-5xl mx-auto mb-16">
           <div className="bg-white rounded-3xl p-4 sm:p-6 border border-[#E5E1D8]">
-            <div className="relative aspect-16/9 rounded-2xl overflow-hidden bg-[#1A1A1A] group">
-              {/* Drive Image Render fallback & showcase */}
-              <img
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80"
-                alt="Concepto de Render Arquitectónico Casa de Discípulos"
-                className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-700 opacity-90"
-                referrerPolicy="no-referrer"
+            <div className="relative aspect-16/9 rounded-2xl overflow-hidden bg-black border border-[#E5E1D8] shadow-inner group">
+              {/* Google Drive Embedded Video Player */}
+              <iframe
+                src={`https://drive.google.com/file/d/${PROJECT_INFO.media.videoDriveId}/preview`}
+                title="Video Oficial - Concepto Arquitectónico y Visión Casa de Discípulos"
+                className="w-full h-full border-0"
+                allow="autoplay; encrypted-media"
+                allowFullScreen
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" />
+            </div>
 
-              {/* Render Badge and Action Button */}
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                <span className="px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-bold tracking-widest uppercase border border-white/20">
-                  ESPACIO PREPARADO PARA RENDER OFICIAL
+            {/* Video Controls / Actions Bar */}
+            <div className="mt-4 pt-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F2] text-[#B91C1C] text-[10px] font-bold uppercase tracking-wider border border-[#E5E1D8]">
+                  <Video className="w-3 h-3 text-[#B91C1C]" />
+                  <span>Video Oficial del Proyecto</span>
                 </span>
+                <span className="text-xs text-[#737373] font-light">
+                  La Alianza • Sede Lomas, Popayán
+                </span>
+              </div>
 
+              <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button
                   onClick={() => onOpenMediaModal('render', 0)}
-                  className="px-4 py-2 rounded-full bg-white hover:bg-[#FDF2F2] text-[#1A1A1A] text-[10px] font-bold uppercase tracking-widest flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-[#F3F1ED] hover:bg-[#E5E1D8] text-[#1A1A1A] text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5 text-[#B91C1C]" />
                   <span>Ver Renders</span>
                 </button>
-              </div>
 
-              {/* Bottom Info inside Render Box */}
-              <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
-                <div>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#E5E1D8] font-bold block mb-1">
-                    UBICACIÓN DEL PROYECTO
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-serif text-white">
-                    Lomas • Popayán, Cauca
-                  </h3>
-                  <p className="text-xs text-[#A3A3A3] max-w-md mt-1 font-light">
-                    Lote propio de ~200 m² destinado para la construcción de la primera etapa.
-                  </p>
-                </div>
+                <a
+                  href={PROJECT_INFO.media.videoDriveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-[#1A1A1A] hover:bg-black text-white text-[10px] font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <span>Abrir en Drive</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
 
