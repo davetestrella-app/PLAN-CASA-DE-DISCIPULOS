@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #1A1A1A;
+    background-color: #FDFCFB;
+  }
+
+  h1, h2, h3, .font-serif-title {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', serif;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Sleek Interface fine hairline utilities */
+.border-sleek {
+  border-color: #E5E1D8;
+}
+
+.bg-sleek-canvas {
+  background-color: #FDFCFB;
+}
+
+.bg-sleek-surface {
+  background-color: #F3F1ED;
+}
+
+.bg-sleek-soft-red {
+  background-color: #FDF2F2;
+}
+
+.text-sleek-red {
+  color: #B91C1C;
+}
+
+/* Custom subtle pattern for editorial background */
+.bg-grid-warm {
+  background-image: radial-gradient(rgba(185, 28, 28, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-texture-dots {
+  background-image: radial-gradient(#E5E1D8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+

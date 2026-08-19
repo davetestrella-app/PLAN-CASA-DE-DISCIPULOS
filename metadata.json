@@ -1,0 +1,6 @@
+{
+  "name": "Casa de Discípulos - La Alianza",
+  "description": "Una casa para formar discípulos que hagan discípulos. Proyecto de visión e impacto de La Alianza Sede Lomas, Popayán.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
